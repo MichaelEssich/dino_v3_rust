@@ -1,0 +1,26 @@
+[package]
+name = "dino_v3"
+version = "0.1.0"
+edition = "2024"
+default-run = "dino_v3"
+
+[dependencies]
+burn = { version = "0.21.0", features = ["vision", "tch", "vulkan", "store", "train", "dataset", "flex"] }
+burn-store = "0.21.0"
+clap = { version = "4.6.4", features = ["derive"] }
+csv = "1.4.0"
+image = "0.25.10"
+rand = "0.10"
+regex = "1.12.4"
+serde = "1.0.229"
+serde_json = "1.0.151"
+axum = { version = "0.8", features = ["multipart"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+ffmpeg-next = { version = "9.0", optional = true }
+
+[features]
+default = ["video"]
+video = ["dep:ffmpeg-next"]
+
+[package.metadata.cargo-machete]
+ignored = ["regex"]
